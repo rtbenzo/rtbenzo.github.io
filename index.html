@@ -137,6 +137,16 @@
       .file.css { color: #e0b98a; }
       .file.img { color: #8fcea6; }
     }
+
+    .web { color: #6a542c; }
+    @media (prefers-color-scheme: dark) {
+      .web { color: #e2c48a; }
+    }
+    .aside {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
     @media (max-width: 720px) {
       .window { margin: 16px; }
     }
@@ -152,6 +162,11 @@
       <path fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.15" d="M3.6 1.7h5.7L12.7 5v9.3H3.6z"/>
       <path fill="none" stroke="currentColor" stroke-width="1.15" d="M9.2 1.9V5.1h3.3"/>
     </symbol>
+    <symbol id="i-web" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="5.55" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.15"/>
+      <ellipse cx="8" cy="8" rx="2.35" ry="5.55" fill="none" stroke="currentColor" stroke-width="1.05"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.05" d="M2.7 8h10.6M3.5 5.45h9M3.5 10.55h9"/>
+    </symbol>
     <symbol id="i-img" viewBox="0 0 16 16">
       <rect x="2.1" y="3" width="11.8" height="10" rx="1.3" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.15"/>
       <circle cx="5.8" cy="6.2" r=".9" fill="currentColor"/>
@@ -162,7 +177,7 @@
   <main class="window">
     <header>
       <div class="path"><span>/ </span>rtbenzo.github.io</div>
-      <div class="count">5 sites</div>
+      <div class="count">5 iOS apps</div>
     </header>
     <div class="tree-wrap">
       <ul class="tree">
@@ -176,7 +191,7 @@
               <a class="entry" href="/daily-spine-journal/">
                 <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <span class="name">daily-spine-journal/</span>
-                <span class="note">Spine Journal</span>
+                <span class="note">iOS app · Spine Journal</span>
               </a>
               <ul>
                 <li>
@@ -199,7 +214,7 @@
               <a class="entry" href="/fieldgrit/">
                 <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <span class="name">fieldgrit/</span>
-                <span class="note">FieldGrit</span>
+                <span class="note">iOS app · FieldGrit</span>
               </a>
               <ul>
                 <li>
@@ -246,7 +261,7 @@
               <a class="entry" href="/legwork/">
                 <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <span class="name">legwork/</span>
-                <span class="note">Legwork</span>
+                <span class="note">iOS app · Legwork</span>
               </a>
               <ul>
                 <li><a class="entry" href="/legwork/copyright.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">copyright.html</span></a></li>
@@ -259,7 +274,7 @@
               <a class="entry" href="/ptscreen/">
                 <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <span class="name">ptscreen/</span>
-                <span class="note">PT Screen</span>
+                <span class="note">iOS app · PT Screen</span>
               </a>
               <ul>
                 <li><a class="entry" href="/ptscreen/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
@@ -271,7 +286,7 @@
               <a class="entry" href="/steep-salt/">
                 <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <span class="name">steep-salt/</span>
-                <span class="note">Peak &amp; Salt Support</span>
+                <span class="note">iOS app · Peak &amp; Salt</span>
               </a>
               <ul>
                 <li><a class="entry" href="/steep-salt/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
@@ -280,6 +295,16 @@
               </ul>
             </li>
           </ul>
+        </li>
+      </ul>
+
+      <ul class="tree aside">
+        <li>
+          <a class="entry" href="https://idea2iphone.com/">
+            <svg class="icon web" aria-hidden="true"><use href="#i-web"/></svg>
+            <span class="name">idea2iphone.com</span>
+            <span class="note">webpage</span>
+          </a>
         </li>
       </ul>
     </div>
