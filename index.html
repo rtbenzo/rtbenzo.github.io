@@ -63,6 +63,22 @@
     }
     .path { font-size: 14px; letter-spacing: -0.01em; }
     .path span { color: var(--muted); }
+    .meta {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex: none;
+    }
+    .gh {
+      color: var(--text);
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .gh:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .gh:focus-visible {
+      outline: 2px solid #2f6fad;
+      outline-offset: 2px;
+    }
     .count { color: var(--muted); font-size: 12px; }
     .tree-wrap { padding: 16px 18px 20px 14px; overflow-x: auto; }
     .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
@@ -177,7 +193,10 @@
   <main class="window">
     <header>
       <div class="path"><span>/ </span>rtbenzo.github.io</div>
-      <div class="count">5 iOS apps</div>
+      <div class="meta">
+        <a class="gh" href="https://github.com/rtbenzo/rtbenzo.github.io">GitHub</a>
+        <div class="count">5 iOS apps</div>
+      </div>
     </header>
     <div class="tree-wrap">
       <ul class="tree">
