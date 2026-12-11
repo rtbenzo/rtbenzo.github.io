@@ -4,98 +4,272 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>rtbenzo.github.io</title>
+  <meta name="description" content="Directory of the sites published at rtbenzo.github.io, with a return link to each file on GitHub.">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #e5dfd3;
-      --glow: rgba(255, 252, 246, 0.85);
-      --panel: #f8f5ef;
-      --header: #efeae2;
-      --line: #b7b1a4;
-      --text: #1d1c19;
-      --muted: #746e63;
-      --hover: #efe6d4;
-      --border: #ddd4c6;
-      --shadow: 0 16px 40px rgba(70, 54, 28, 0.08);
-      --row: 30px;
+      --ivory: #f3ecdf;
+      --ink: #1a1612;
+      --muted: #6d6458;
+      --gold: #8d5e22;
+      --gold-bright: #c9923e;
+      --panel: rgba(255, 250, 243, 0.78);
+      --panel-solid: #fffaf3;
+      --header: rgba(255, 248, 236, 0.9);
+      --line: #c9b89a;
+      --border: rgba(120, 86, 32, 0.22);
+      --hover: rgba(201, 146, 62, 0.14);
+      --shadow: 0 30px 80px rgba(72, 46, 12, 0.16);
+      --html: #24598a;
+      --css: #8a5620;
+      --img: #2c7048;
+      --row: 36px;
+      --glow-a: rgba(232, 196, 122, 0.55);
+      --glow-b: rgba(92, 138, 168, 0.28);
+      --glow-c: rgba(176, 84, 42, 0.2);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111110;
-        --glow: rgba(255, 228, 180, 0.05);
-        --panel: #1b1b19;
-        --header: #232320;
-        --line: #4c483f;
-        --text: #ece7dc;
-        --muted: #9d978c;
-        --hover: #2c2b26;
-        --border: #32312c;
-        --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        --ivory: #07080c;
+        --ink: #f6f0e4;
+        --muted: #b1a89a;
+        --gold: #f0d7a2;
+        --gold-bright: #e7c27a;
+        --panel: rgba(16, 17, 22, 0.72);
+        --panel-solid: #121318;
+        --header: rgba(22, 22, 28, 0.88);
+        --line: #4a4336;
+        --border: rgba(240, 215, 162, 0.22);
+        --hover: rgba(240, 215, 162, 0.1);
+        --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+        --html: #a9cff0;
+        --css: #f0cb96;
+        --img: #9ed7b4;
+        --glow-a: rgba(232, 196, 122, 0.22);
+        --glow-b: rgba(70, 130, 170, 0.22);
+        --glow-c: rgba(180, 70, 40, 0.18);
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--text);
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    }
+    a { color: inherit; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      z-index: 5;
+      background: var(--ink);
+      color: var(--ivory);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .skip:focus { top: 12px; }
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
       background:
-        radial-gradient(880px 380px at 50% -80px, var(--glow), transparent 70%),
-        var(--bg);
-      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+        radial-gradient(980px 520px at 8% -10%, var(--glow-a), transparent 62%),
+        radial-gradient(820px 540px at 110% 0%, var(--glow-b), transparent 58%),
+        radial-gradient(700px 460px at 50% 120%, var(--glow-c), transparent 55%),
+        var(--ivory);
+    }
+    .atmosphere::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 20% 30%, var(--glow-a), transparent 28%),
+        radial-gradient(circle at 80% 20%, var(--glow-b), transparent 26%),
+        radial-gradient(circle at 60% 80%, var(--glow-c), transparent 30%);
+      filter: blur(8px);
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+    }
+    .wrap {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 88px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand:hover .brand-name { text-decoration: underline; text-underline-offset: 4px; }
+    .mark {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #1a140c;
+      background:
+        linear-gradient(145deg, #fff6df, #e7c27a 42%, #a56b28 78%, #f3e2bc);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 20px rgba(120, 78, 20, .25);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-weight: 700;
+    }
+    .brand-name {
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pills, .returns, .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill, .card, .float, .gh-back {
+      text-decoration: none;
+    }
+    .pill, .gh-back, .float {
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel-solid) 82%, transparent);
+      backdrop-filter: blur(10px);
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .pill:hover, .card:hover, .gh-back:hover, .float:hover {
+      border-color: var(--gold-bright);
+      background: var(--hover);
+    }
+    .pill:focus-visible, .card:focus-visible, .gh-back:focus-visible, .float:focus-visible, a.entry:focus-visible, .brand:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 22px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 6vw, 68px);
+      font-weight: 560;
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+    }
+    .lede {
+      max-width: 38rem;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .hero-side {
+      justify-self: end;
+      text-align: right;
+    }
+    .count {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .count strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 42px;
+      font-weight: 560;
+      letter-spacing: -0.04em;
+      line-height: 1;
     }
     .window {
-      max-width: 680px;
-      margin: 48px auto;
-      background: var(--panel);
+      position: relative;
+      background: var(--panel-solid);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
+      border-radius: 22px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.28);
+      backdrop-filter: blur(16px);
       overflow: hidden;
     }
-    header {
+    .window::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,236,196,.85), transparent 32%, transparent 62%, rgba(201,146,62,.55));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    header.bar {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 18px;
+      padding: 14px 16px 14px 18px;
       background: var(--header);
       border-bottom: 1px solid var(--border);
     }
-    .path { font-size: 14px; letter-spacing: -0.01em; }
-    .path span { color: var(--muted); }
-    .meta {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex: none;
-    }
-    .gh {
-      color: var(--text);
-      font-size: 12px;
+    .path {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
       text-decoration: none;
     }
-    .gh:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .gh:focus-visible {
-      outline: 2px solid #2f6fad;
-      outline-offset: 2px;
-    }
-    .count { color: var(--muted); font-size: 12px; }
-    .tree-wrap { padding: 16px 18px 20px 14px; overflow-x: auto; }
+    .path span { color: var(--muted); }
+    .path:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .tree-wrap { padding: 18px 16px 8px 12px; overflow-x: auto; }
     .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
     .tree ul {
       position: relative;
-      margin-left: 7px;
+      margin-left: 11px;
       padding-left: 18px;
       border-left: 1px solid var(--line);
-    }
-    .tree ul::before {
-      content: "";
-      position: absolute;
-      left: -1px;
-      top: -7px;
-      width: 1px;
-      height: 7px;
-      background: var(--line);
     }
     .tree li { position: relative; }
     .tree li::before {
@@ -103,7 +277,7 @@
       position: absolute;
       z-index: 1;
       left: -19px;
-      top: 15px;
+      top: 18px;
       width: 19px;
       height: 1px;
       background: var(--line);
@@ -114,61 +288,498 @@
       position: absolute;
       z-index: 0;
       left: -20px;
-      top: 16px;
+      top: 19px;
       bottom: 0;
       width: 3px;
-      background: var(--panel);
+      background: var(--panel-solid);
     }
-    .tree > li::after { content: none; }
+    .tree > li:last-child::after { content: none; }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--row);
+    }
     .entry {
       display: flex;
       align-items: center;
       gap: 8px;
-      height: var(--row);
+      min-width: 0;
+      flex: 1;
+      min-height: var(--row);
       padding: 0 8px 0 2px;
-      border-radius: 6px;
+      border-radius: 8px;
       color: inherit;
       text-decoration: none;
       white-space: nowrap;
     }
     a.entry:hover { background: var(--hover); }
     a.entry:hover .name { text-decoration: underline; text-underline-offset: 3px; }
-    a.entry:focus-visible {
-      outline: 2px solid #2f6fad;
-      outline-offset: 1px;
-    }
     .icon { width: 16px; height: 16px; flex: none; display: block; }
-    .name { font-size: 13.5px; }
-    .root .name { font-weight: 650; }
-    .note {
-      font-family: Georgia, "Iowan Old Style", Palatino, serif;
-      font-size: 13px;
-      color: var(--muted);
+    .name {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13.5px;
     }
-    .file.html { color: #2d6394; }
-    .file.css { color: #8a6232; }
-    .file.img { color: #3d7a52; }
-    @media (prefers-color-scheme: dark) {
-      .file.html { color: #8eb8e0; }
-      .file.css { color: #e0b98a; }
-      .file.img { color: #8fcea6; }
-    }
-
-    .web { color: #6a542c; }
-    @media (prefers-color-scheme: dark) {
-      .web { color: #e2c48a; }
+    .root .name { font-weight: 700; }
+    .note { color: var(--muted); font-size: 13px; }
+    .file.html { color: var(--html); }
+    .file.css { color: var(--css); }
+    .file.img { color: var(--img); }
+    .web { color: var(--gold); }
+    .gh-back {
+      flex: none;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--gold);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
     .aside {
-      margin-top: 16px;
-      padding-top: 12px;
+      margin: 8px 16px 16px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }
-    @media (max-width: 720px) {
-      .window { margin: 16px; }
+    .band {
+      margin-top: 28px;
+    }
+    .band h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 560;
+      letter-spacing: -0.03em;
+    }
+    .band p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    .returns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 84px;
+      padding: 14px 14px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .card b {
+      font-weight: 560;
+      letter-spacing: -0.02em;
+    }
+    .card span {
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: #1a140c;
+      background: linear-gradient(180deg, #fff1cc, #e7c27a);
+      border-color: transparent;
+      box-shadow: 0 12px 30px rgba(80, 50, 10, 0.28);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    @keyframes drift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+    }
+    @media (max-width: 800px) {
+      .top, .hero, footer { display: block; }
+      .hero-side { text-align: left; margin-top: 16px; }
+      .pills { margin-top: 14px; }
+      .returns { grid-template-columns: 1fr 1fr; }
+      .foot-links { margin-top: 12px; }
+    }
+    @media (max-width: 520px) {
+      .returns { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 20px, 980px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .atmosphere::after { animation: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#directory">Skip to directory</a>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <nav class="top" aria-label="GitHub">
+      <a class="brand" href="https://github.com/rtbenzo/rtbenzo.github.io">
+        <span class="mark" aria-hidden="true">R</span>
+        <span>
+          <span class="brand-name">rtbenzo.github.io</span>
+          <small>Return to GitHub</small>
+        </span>
+      </a>
+      <div class="pills">
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io">Repository</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/tree/main">Code</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/commits/main">Commits</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/issues">Issues</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/pulls">Pull requests</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/actions">Actions</a>
+        <a class="pill" href="https://github.com/rtbenzo">Profile</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">Published sites</p>
+        <h1>The directory, dressed for evening.</h1>
+        <p class="lede">Five iOS apps live at this address. Every row still opens the page, and every row also returns to that file in the GitHub UI.</p>
+      </div>
+      <div class="hero-side">
+        <div class="count">On this site<strong>5</strong>iOS apps</div>
+      </div>
+    </section>
+
+    <main class="window" id="directory">
+      <header class="bar">
+        <a class="path" href="https://github.com/rtbenzo/rtbenzo.github.io/blob/main/index.html"><span>/ </span>rtbenzo.github.io</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io">Open in GitHub</a>
+      </header>
+      <div class="tree-wrap">
+        <ul class="tree">
+          <li>
+            <div class="row">
+              <a class="entry root" href="https://github.com/rtbenzo/rtbenzo.github.io">
+                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                <span class="name">rtbenzo.github.io</span>
+              </a>
+              <a class="gh-back" href="https://github.com/rtbenzo/rtbenzo.github.io" aria-label="rtbenzo.github.io repository on GitHub">GitHub</a>
+            </div>
+            <ul>
+              <li>
+                <div class="row">
+                  <a class="entry" href="/daily-spine-journal/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    <span class="name">daily-spine-journal/</span>
+                    <span class="note">iOS app · Spine Journal</span>
+                  </a>
+                  <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal" aria-label="daily-spine-journal repository on GitHub">GitHub</a>
+                </div>
+                <ul>
+                  <li>
+                    <div class="row">
+                      <span class="entry">
+                        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <span class="name">assets/</span>
+                      </span>
+                      <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/tree/main/assets" aria-label="assets folder on GitHub">GitHub</a>
+                    </div>
+                    <ul>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/daily-spine-journal/assets/apple-touch-icon.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">apple-touch-icon.png</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/assets/apple-touch-icon.png" aria-label="apple-touch-icon.png on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/daily-spine-journal/assets/favicon.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">favicon.png</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/assets/favicon.png" aria-label="favicon.png on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/daily-spine-journal/assets/logo.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">logo.png</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/assets/logo.png" aria-label="logo.png on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/daily-spine-journal/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/index.html" aria-label="Spine Journal index.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/daily-spine-journal/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/privacy.html" aria-label="Spine Journal privacy.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/daily-spine-journal/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/daily-spine-journal/blob/main/support.html" aria-label="Spine Journal support.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="row">
+                  <a class="entry" href="/fieldgrit/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    <span class="name">fieldgrit/</span>
+                    <span class="note">iOS app · FieldGrit</span>
+                  </a>
+                  <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit" aria-label="fieldgrit repository on GitHub">GitHub</a>
+                </div>
+                <ul>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/copyright/">
+                        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <span class="name">copyright/</span>
+                      </a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/tree/main/copyright" aria-label="FieldGrit copyright folder on GitHub">GitHub</a>
+                    </div>
+                    <ul>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/fieldgrit/copyright/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/copyright/index.html" aria-label="FieldGrit copyright index.html on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/index.html" aria-label="FieldGrit index.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/privacy/">
+                        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <span class="name">privacy/</span>
+                      </a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/tree/main/privacy" aria-label="FieldGrit privacy folder on GitHub">GitHub</a>
+                    </div>
+                    <ul>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/fieldgrit/privacy/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/privacy/index.html" aria-label="FieldGrit privacy index.html on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/styles.css"><svg class="icon file css" aria-hidden="true"><use href="#i-file"/></svg><span class="name">styles.css</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/styles.css" aria-label="FieldGrit styles.css on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/support/">
+                        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <span class="name">support/</span>
+                      </a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/tree/main/support" aria-label="FieldGrit support folder on GitHub">GitHub</a>
+                    </div>
+                    <ul>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/fieldgrit/support/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/support/index.html" aria-label="FieldGrit support index.html on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/fieldgrit/terms/">
+                        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                        <span class="name">terms/</span>
+                      </a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/tree/main/terms" aria-label="FieldGrit terms folder on GitHub">GitHub</a>
+                    </div>
+                    <ul>
+                      <li>
+                        <div class="row">
+                          <a class="entry" href="/fieldgrit/terms/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                          <a class="gh-back" href="https://github.com/rtbenzo/fieldgrit/blob/main/terms/index.html" aria-label="FieldGrit terms index.html on GitHub">GitHub</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="row">
+                  <a class="entry" href="/legwork/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    <span class="name">legwork/</span>
+                    <span class="note">iOS app · Legwork</span>
+                  </a>
+                  <a class="gh-back" href="https://github.com/rtbenzo/legwork" aria-label="legwork repository on GitHub">GitHub</a>
+                </div>
+                <ul>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/legwork/copyright.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">copyright.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/legwork/blob/main/copyright.html" aria-label="Legwork copyright.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/legwork/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/legwork/blob/main/index.html" aria-label="Legwork index.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/legwork/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/legwork/blob/main/privacy.html" aria-label="Legwork privacy.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/legwork/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/legwork/blob/main/support.html" aria-label="Legwork support.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="row">
+                  <a class="entry" href="/ptscreen/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    <span class="name">ptscreen/</span>
+                    <span class="note">iOS app · PT Screen</span>
+                  </a>
+                  <a class="gh-back" href="https://github.com/rtbenzo/ptscreen" aria-label="ptscreen repository on GitHub">GitHub</a>
+                </div>
+                <ul>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/ptscreen/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/ptscreen/blob/main/index.html" aria-label="PT Screen index.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/ptscreen/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/ptscreen/blob/main/privacy.html" aria-label="PT Screen privacy.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/ptscreen/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/ptscreen/blob/main/support.html" aria-label="PT Screen support.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="row">
+                  <a class="entry" href="/steep-salt/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                    <span class="name">steep-salt/</span>
+                    <span class="note">iOS app · Peak &amp; Salt</span>
+                  </a>
+                  <a class="gh-back" href="https://github.com/rtbenzo/steep-salt" aria-label="steep-salt repository on GitHub">GitHub</a>
+                </div>
+                <ul>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/steep-salt/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/steep-salt/blob/main/index.html" aria-label="Peak and Salt index.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/steep-salt/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/steep-salt/blob/main/privacy.html" aria-label="Peak and Salt privacy.html on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="row">
+                      <a class="entry" href="/steep-salt/release-notes.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">release-notes.html</span></a>
+                      <a class="gh-back" href="https://github.com/rtbenzo/steep-salt/blob/main/release-notes.html" aria-label="Peak and Salt release notes on GitHub">GitHub</a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <ul class="tree aside">
+        <li>
+          <div class="row">
+            <a class="entry" href="https://idea2iphone.com/">
+              <svg class="icon web" aria-hidden="true"><use href="#i-web"/></svg>
+              <span class="name">idea2iphone.com</span>
+              <span class="note">webpage</span>
+            </a>
+            <a class="gh-back" href="https://github.com/rtbenzo/rtbenzo.github.io/blob/main/index.html" aria-label="idea2iphone.com listing on GitHub">GitHub</a>
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <section class="band" aria-labelledby="return-title">
+      <h2 id="return-title">Back in the GitHub UI</h2>
+      <p>The same places, opened where the files are edited.</p>
+      <div class="returns">
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io"><b>Repository</b><span>rtbenzo.github.io</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/tree/main"><b>Code</b><span>tree / main</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/blob/main/index.html"><b>This page</b><span>index.html</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/commits/main"><b>Commits</b><span>history</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/branches"><b>Branches</b><span>main</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/issues"><b>Issues</b><span>tracker</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/pulls"><b>Pull requests</b><span>review</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/actions"><b>Actions</b><span>workflows</span></a>
+        <a class="card" href="https://github.com/rtbenzo/daily-spine-journal"><b>Spine Journal</b><span>daily-spine-journal</span></a>
+        <a class="card" href="https://github.com/rtbenzo/fieldgrit"><b>FieldGrit</b><span>fieldgrit</span></a>
+        <a class="card" href="https://github.com/rtbenzo/legwork"><b>Legwork</b><span>legwork</span></a>
+        <a class="card" href="https://github.com/rtbenzo/ptscreen"><b>PT Screen</b><span>ptscreen</span></a>
+        <a class="card" href="https://github.com/rtbenzo/steep-salt"><b>Peak &amp; Salt</b><span>steep-salt</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/security"><b>Security</b><span>advisories</span></a>
+        <a class="card" href="https://github.com/rtbenzo/rtbenzo.github.io/pulse"><b>Pulse</b><span>activity</span></a>
+        <a class="card" href="https://github.com/rtbenzo?tab=repositories"><b>All repositories</b><span>rtbenzo</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <div>Directory of the sites published at rtbenzo.github.io.</div>
+      <div class="foot-links">
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io">Repository</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/commits/main">Commits</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/issues">Issues</a>
+        <a class="pill" href="https://github.com/rtbenzo/rtbenzo.github.io/pulls">Pull requests</a>
+        <a class="pill" href="https://github.com/rtbenzo">Profile</a>
+      </div>
+    </footer>
+  </div>
+
+  <a class="float" href="https://github.com/rtbenzo/rtbenzo.github.io">Return to GitHub</a>
+
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-folder" viewBox="0 0 16 16">
       <path fill="#d4b15a" d="M1.4 3.1h4.1l1.15 1.35H14.6v8.35H1.4z"/>
@@ -189,144 +800,5 @@
       <path fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" d="M3.3 11.3 6.3 8.6l2 1.7 1.5-1.3 2.9 2.3"/>
     </symbol>
   </svg>
-
-  <main class="window">
-    <header>
-      <div class="path"><span>/ </span>rtbenzo.github.io</div>
-      <div class="meta">
-        <a class="gh" href="https://github.com/rtbenzo/rtbenzo.github.io">GitHub</a>
-        <div class="count">5 iOS apps</div>
-      </div>
-    </header>
-    <div class="tree-wrap">
-      <ul class="tree">
-        <li>
-          <div class="entry root">
-            <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-            <span class="name">rtbenzo.github.io</span>
-          </div>
-          <ul>
-            <li>
-              <a class="entry" href="/daily-spine-journal/">
-                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                <span class="name">daily-spine-journal/</span>
-                <span class="note">iOS app · Spine Journal</span>
-              </a>
-              <ul>
-                <li>
-                  <span class="entry">
-                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                    <span class="name">assets/</span>
-                  </span>
-                  <ul>
-                    <li><a class="entry" href="/daily-spine-journal/assets/apple-touch-icon.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">apple-touch-icon.png</span></a></li>
-                    <li><a class="entry" href="/daily-spine-journal/assets/favicon.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">favicon.png</span></a></li>
-                    <li><a class="entry" href="/daily-spine-journal/assets/logo.png"><svg class="icon file img" aria-hidden="true"><use href="#i-img"/></svg><span class="name">logo.png</span></a></li>
-                  </ul>
-                </li>
-                <li><a class="entry" href="/daily-spine-journal/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                <li><a class="entry" href="/daily-spine-journal/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a></li>
-                <li><a class="entry" href="/daily-spine-journal/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a></li>
-              </ul>
-            </li>
-            <li>
-              <a class="entry" href="/fieldgrit/">
-                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                <span class="name">fieldgrit/</span>
-                <span class="note">iOS app · FieldGrit</span>
-              </a>
-              <ul>
-                <li>
-                  <a class="entry" href="/fieldgrit/copyright/">
-                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                    <span class="name">copyright/</span>
-                  </a>
-                  <ul>
-                    <li><a class="entry" href="/fieldgrit/copyright/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                  </ul>
-                </li>
-                <li><a class="entry" href="/fieldgrit/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                <li>
-                  <a class="entry" href="/fieldgrit/privacy/">
-                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                    <span class="name">privacy/</span>
-                  </a>
-                  <ul>
-                    <li><a class="entry" href="/fieldgrit/privacy/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                  </ul>
-                </li>
-                <li><a class="entry" href="/fieldgrit/styles.css"><svg class="icon file css" aria-hidden="true"><use href="#i-file"/></svg><span class="name">styles.css</span></a></li>
-                <li>
-                  <a class="entry" href="/fieldgrit/support/">
-                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                    <span class="name">support/</span>
-                  </a>
-                  <ul>
-                    <li><a class="entry" href="/fieldgrit/support/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                  </ul>
-                </li>
-                <li>
-                  <a class="entry" href="/fieldgrit/terms/">
-                    <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                    <span class="name">terms/</span>
-                  </a>
-                  <ul>
-                    <li><a class="entry" href="/fieldgrit/terms/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a class="entry" href="/legwork/">
-                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                <span class="name">legwork/</span>
-                <span class="note">iOS app · Legwork</span>
-              </a>
-              <ul>
-                <li><a class="entry" href="/legwork/copyright.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">copyright.html</span></a></li>
-                <li><a class="entry" href="/legwork/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                <li><a class="entry" href="/legwork/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a></li>
-                <li><a class="entry" href="/legwork/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a></li>
-              </ul>
-            </li>
-            <li>
-              <a class="entry" href="/ptscreen/">
-                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                <span class="name">ptscreen/</span>
-                <span class="note">iOS app · PT Screen</span>
-              </a>
-              <ul>
-                <li><a class="entry" href="/ptscreen/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                <li><a class="entry" href="/ptscreen/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a></li>
-                <li><a class="entry" href="/ptscreen/support.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">support.html</span></a></li>
-              </ul>
-            </li>
-            <li>
-              <a class="entry" href="/steep-salt/">
-                <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-                <span class="name">steep-salt/</span>
-                <span class="note">iOS app · Peak &amp; Salt</span>
-              </a>
-              <ul>
-                <li><a class="entry" href="/steep-salt/"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">index.html</span></a></li>
-                <li><a class="entry" href="/steep-salt/privacy.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">privacy.html</span></a></li>
-                <li><a class="entry" href="/steep-salt/release-notes.html"><svg class="icon file html" aria-hidden="true"><use href="#i-file"/></svg><span class="name">release-notes.html</span></a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
-
-      <ul class="tree aside">
-        <li>
-          <a class="entry" href="https://idea2iphone.com/">
-            <svg class="icon web" aria-hidden="true"><use href="#i-web"/></svg>
-            <span class="name">idea2iphone.com</span>
-            <span class="note">webpage</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </main>
 </body>
 </html>
